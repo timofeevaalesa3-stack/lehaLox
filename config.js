@@ -1,5 +1,4 @@
-// Заполни после создания проекта Supabase. Эти два значения публичные.
 window.LEHALOX_CONFIG = {
-  SUPABASE_URL: "ВСТАВЬ_URL_ПРОЕКТА",
-  SUPABASE_ANON_KEY: "ВСТАВЬ_ANON_PUBLIC_KEY"
+  SUPABASE_URL: "https://rfhfweetdugafahevidm.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJmaGZ3ZWV0ZHVnYWZhaGV2aWRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDAzMjAsImV4cCI6MjExMjY3NjMyMH0.8dNS5sbgaHcZlHq34JdCulU1zm6qzNrir2FRtgro9tw"
 };

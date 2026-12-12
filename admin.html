@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hehalox_ADMIN</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="screen"><header><h1>hehalox_ADMIN</h1></header>
+<section id="login" class="panel"><h2>Вход администратора</h2><input id="password" type="password" placeholder="Пароль"><button id="loginBtn">Войти</button><p id="loginStatus"></p></section>
+<section id="panel" class="panel hidden"><h2>Выдать монеты</h2><label>ID игрока</label><input id="target" inputmode="numeric" maxlength="6" placeholder="Например, 583921"><label>Количество монет</label><input id="amount" type="number" min="1" step="1" placeholder="500"><button id="credit">Начислить</button><p id="result"></p><button id="logout">Выйти</button></section>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lehaLox</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="screen">
+<header><h1>lehaLox</h1><div>ID: <b id="pid">...</b> · <b id="coins">0</b> монет</div></header>
+<nav><button id="play">Играть</button><button id="shop">Магазин</button></nav>
+<section id="store" class="panel hidden"><h2>Магазин</h2><div id="items"></div><button id="close">Назад</button></section>
+<section id="arena" class="panel hidden"><h2>Городская аркада</h2><p>Двигайся по городу и взаимодействуй с игровыми объектами.</p>
+<div class="city"><div class="building">Дом<br>+5</div><div class="building tall">Небоскрёб</div><div class="building">Электростанция<br>+15</div><div class="building">Военная база<br>+35</div></div>
+<div class="controls"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div><button id="interact">Взаимодействовать</button></div>
+<p id="status">Выбери действие.</p><button id="back">В меню</button></section>
+<p class="hint">Твой игровой ID и баланс синхронизируются с общей базой.</p>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="game.js"></script></body></html>

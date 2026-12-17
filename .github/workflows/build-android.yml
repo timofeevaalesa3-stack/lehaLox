@@ -1,6 +1,11 @@
 name: Build lehaLox Android APK
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-android.yml'
   push:
     branches: [android-app]
     paths:

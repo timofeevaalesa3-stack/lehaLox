@@ -80,7 +80,7 @@ fun FluGramApp() {
         }},containerColor=Bg) { padding ->
             if(activeChat!=null) ConversationScreen(Modifier.padding(padding),activeChat!!,language)
             else when(page) {
-                "Chats"->ChatsScreen(Modifier.padding(padding),query,chats,language,{activeChat=it},{showCreateGroup=true})
+                "Chats"->ChatsScreen(Modifier.padding(padding),query,chats,contacts,language,{if(!chats.contains(it))chats.add(it);activeChat=it},{showCreateGroup=true})
                 "Contacts"->ContactsScreen(Modifier.padding(padding),contacts,language){if(!chats.contains(it))chats.add(it);activeChat=it}
                 "Gifts"->GiftsScreen(Modifier.padding(padding),gifts,balance,language){selectedGift=it;showGiftDetails=true}
                 "Profile"->ProfileScreen(Modifier.padding(padding),profileName,username,avatar,balance,ownedGifts,pinned,attachNft,language,{showEdit=true},{g->if(pinned.contains(g.title))pinned.remove(g.title) else pinned.add(g.title)},{attachNft=!attachNft})
@@ -108,9 +108,9 @@ fun FluGramApp() {
     if(showRecipientPicker && selectedGift!=null) AlertDialog(onDismissRequest={showRecipientPicker=false},title={Text(if(language=="Русский")"Выбрать чат" else "Choose a chat")},text={Column{contacts.forEach{p->Row(Modifier.fillMaxWidth().clickable{if(balance>=selectedGift!!.stars){balance-=selectedGift!!.stars;if(!chats.contains(p))chats.add(p)};showRecipientPicker=false}.padding(10.dp),verticalAlignment=Alignment.CenterVertically){Text(p.initials,Modifier.size(36.dp).background(Blue,CircleShape).wrapContentSize(Alignment.Center),color=Color.White);Spacer(Modifier.width(10.dp));Column{Text(p.name);Text(p.username,color=Color.Gray,fontSize=12.sp)}}}}},confirmButton={TextButton(onClick={showRecipientPicker=false}){Text("Закрыть")}})
 }
 
-@Composable private fun ChatsScreen(modifier:Modifier,query:String,chats:List<Person>,language:String,onOpen:(Person)->Unit,onCreate:()->Unit){
+@Composable private fun ChatsScreen(modifier:Modifier,query:String,chats:List<Person>,contacts:List<Person>,language:String,onOpen:(Person)->Unit,onCreate:()->Unit){
     Column(modifier.fillMaxSize()){Row(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){Text(if(language=="Русский")"Ваши чаты" else "Your chats",Modifier.weight(1f),fontWeight=FontWeight.Bold,fontSize=18.sp);FilledTonalButton(onClick=onCreate){Icon(Icons.Default.GroupAdd,null);Spacer(Modifier.width(5.dp));Text(if(language=="Русский")"Создать группу" else "New group")}}
-        LazyColumn{items(chats.filter{it.name.contains(query,true)||it.username.contains(query,true)}){PersonRow(it){onOpen(it)}}}
+        val source=if(query.isBlank()) chats else (chats+contacts).distinctBy{it.username}.filter{it.name.contains(query,true)||it.username.contains(query,true)}\n        LazyColumn{items(source){PersonRow(it){onOpen(it)}}}
     }
 }
 @Composable private fun ContactsScreen(modifier:Modifier,contacts:List<Person>,language:String,onOpen:(Person)->Unit){Column(modifier.fillMaxSize().padding(16.dp)){Text(if(language=="Русский")"Контакты" else "Contacts",fontSize=23.sp,fontWeight=FontWeight.Bold);LazyColumn{items(contacts){PersonRow(it){onOpen(it)}}}}}

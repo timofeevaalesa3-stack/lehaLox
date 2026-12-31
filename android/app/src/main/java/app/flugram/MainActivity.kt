@@ -110,7 +110,8 @@ fun FluGramApp() {
 
 @Composable private fun ChatsScreen(modifier:Modifier,query:String,chats:List<Person>,contacts:List<Person>,language:String,onOpen:(Person)->Unit,onCreate:()->Unit){
     Column(modifier.fillMaxSize()){Row(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){Text(if(language=="Русский")"Ваши чаты" else "Your chats",Modifier.weight(1f),fontWeight=FontWeight.Bold,fontSize=18.sp);FilledTonalButton(onClick=onCreate){Icon(Icons.Default.GroupAdd,null);Spacer(Modifier.width(5.dp));Text(if(language=="Русский")"Создать группу" else "New group")}}
-        val source=if(query.isBlank()) chats else (chats+contacts).distinctBy{it.username}.filter{it.name.contains(query,true)||it.username.contains(query,true)}\n        LazyColumn{items(source){PersonRow(it){onOpen(it)}}}
+        val source=if(query.isBlank()) chats else (chats+contacts).distinctBy{it.username}.filter{it.name.contains(query,true)||it.username.contains(query,true)}
+        LazyColumn{items(source){PersonRow(it){onOpen(it)}}}
     }
 }
 @Composable private fun ContactsScreen(modifier:Modifier,contacts:List<Person>,language:String,onOpen:(Person)->Unit){Column(modifier.fillMaxSize().padding(16.dp)){Text(if(language=="Русский")"Контакты" else "Contacts",fontSize=23.sp,fontWeight=FontWeight.Bold);LazyColumn{items(contacts){PersonRow(it){onOpen(it)}}}}}

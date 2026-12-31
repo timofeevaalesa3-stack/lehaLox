@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import coil.compose.AsyncImage
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -129,7 +130,7 @@ fun FluGramApp() {
 }
 @Composable private fun GiftTile(g:Gift,onClick:(Gift)->Unit,modifier:Modifier){Card(modifier.clickable{onClick(g)},colors=CardDefaults.cardColors(containerColor=Color.White)){Column(Modifier.fillMaxWidth().padding(12.dp),horizontalAlignment=Alignment.CenterHorizontally){Text(g.emoji,fontSize=34.sp);Text(g.title,fontWeight=FontWeight.SemiBold);Text("⭐ ${g.stars}",color=Blue,fontWeight=FontWeight.Bold)}}}
 @Composable private fun ProfileScreen(modifier:Modifier,name:String,username:String,avatar:Uri?,balance:Int,gifts:List<Gift>,pinned:List<String>,attachNft:Boolean,language:String,onEdit:()->Unit,onPin:(Gift)->Unit,onAttach:()->Unit){
-    Column(modifier.fillMaxSize().padding(18.dp)){Row(verticalAlignment=Alignment.CenterVertically){Box(Modifier.size(76.dp).clip(CircleShape).background(Blue),contentAlignment=Alignment.Center){Text(if(avatar==null)"FG" else "✓",color=Color.White,fontSize=25.sp,fontWeight=FontWeight.Bold)};Spacer(Modifier.width(14.dp));Column(Modifier.weight(1f)){Text(name,fontSize=22.sp,fontWeight=FontWeight.Bold);Text(username,color=Blue);Text("⭐ $balance",color=Color.Gray)};IconButton(onClick=onEdit){Icon(Icons.Default.Edit,null)}}
+    Column(modifier.fillMaxSize().padding(18.dp)){Row(verticalAlignment=Alignment.CenterVertically){Box(Modifier.size(76.dp).clip(CircleShape).background(Blue),contentAlignment=Alignment.Center){if(avatar!=null) AsyncImage(model=avatar,contentDescription="Profile photo",modifier=Modifier.fillMaxSize()) else Text("FG",color=Color.White,fontSize=25.sp,fontWeight=FontWeight.Bold)};Spacer(Modifier.width(14.dp));Column(Modifier.weight(1f)){Text(name,fontSize=22.sp,fontWeight=FontWeight.Bold);Text(username,color=Blue);Text("⭐ $balance",color=Color.Gray)};IconButton(onClick=onEdit){Icon(Icons.Default.Edit,null)}}
         Spacer(Modifier.height(20.dp));Text(if(language=="Русский")"Подарки" else "Gifts",fontWeight=FontWeight.Bold,fontSize=19.sp)
         if(gifts.isEmpty())Text(if(language=="Русский")"Здесь будут ваши подарки и NFT." else "Your gifts and NFTs will appear here.",color=Color.Gray,modifier=Modifier.padding(vertical=12.dp))
         gifts.forEach{g->Row(Modifier.fillMaxWidth().padding(vertical=7.dp).background(Color.White).padding(10.dp),verticalAlignment=Alignment.CenterVertically){Text(g.emoji,fontSize=28.sp);Spacer(Modifier.width(10.dp));Column(Modifier.weight(1f)){Text(g.title,fontWeight=FontWeight.SemiBold);Text(if(g.nft)"NFT" else "Gift",color=Color.Gray,fontSize=11.sp)};TextButton(onClick={onPin(g)}){Text(if(pinned.contains(g.title))"📌" else "Закрепить")}}}
